@@ -1,0 +1,95 @@
+<%- include('partials/head', { title: 'About' }) %>
+<% const activePage = 'about'; %>
+<%- include('partials/navbar') %>
+
+<main class="page-top">
+
+
+  <section class="position-relative overflow-hidden text-center" style="padding:100px 5%;">
+    <div class="grid-bg position-absolute w-100 h-100" style="opacity:.3;top:0;left:0;"></div>
+    <div class="position-relative" style="max-width:700px;margin:0 auto;z-index:1;">
+      <span class="qiq-tag d-inline-block mb-4">Our Story</span>
+      <h1 class="display-4 fw-bold mb-4" style="letter-spacing:-2px;">
+        We believe in the<br>
+        <span style="color:var(--accent);">power of curiosity</span>
+      </h1>
+      <p style="color:var(--muted);font-size:18px;line-height:1.8;">
+        QuizIQ was built by a passionate team of educators, engineers, and lifelong learners
+        who believe that testing your knowledge should be exciting, rewarding, and accessible to everyone.
+      </p>
+    </div>
+  </section>
+
+
+  <section style="padding:80px 5%;border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <span class="qiq-tag d-inline-block mb-3">Mission</span>
+          <h2 class="display-6 fw-bold mb-4" style="letter-spacing:-1px;">Making learning a competitive sport</h2>
+          <p style="color:var(--muted);line-height:1.8;font-size:16px;margin-bottom:16px;">
+            We started QuizIQ because we noticed that traditional learning felt passive and boring.
+            We wanted to change that by turning knowledge into something you can compete, grow, and connect over.
+          </p>
+          <p style="color:var(--muted);line-height:1.8;font-size:16px;">
+            Every question on our platform is curated and reviewed — so you're always learning something accurate, relevant, and engaging.
+          </p>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-3">
+            <% [
+              { icon:'🎓', label:'Expert Curated' },
+              { icon:'🌍', label:'Global Community' },
+              { icon:'🔒', label:'Privacy First' },
+              { icon:'♿', label:'Accessible' },
+            ].forEach(v => { %>
+            <div class="col-6">
+              <div class="qiq-card text-center p-4">
+                <div style="font-size:34px;margin-bottom:12px;"><%= v.icon %></div>
+                <div class="fw-bold" style="font-size:15px;"><%= v.label %></div>
+              </div>
+            </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section style="padding:100px 5%;">
+    <div class="container">
+      <h2 class="display-5 fw-bold text-center mb-5" style="letter-spacing:-1px;">
+        Meet the <span style="color:var(--accent);">team</span>
+      </h2>
+      <div class="row g-4">
+        <% [
+          { name:'Arpita Sharma',      role:'Founder & CEO',    emoji:'👩‍💻', quote:'Knowledge is the ultimate superpower.' },
+          { name:'Aneet Kaur',         role:'Head of Content',  emoji:'👩‍🎨', quote:'Every question tells a story.' },
+          { name:'Daman Preet Kaur',   role:'Lead Engineer',    emoji:'👩‍🔧', quote:'We build for speed and delight.' },
+          { name:'Armaanpreet Kaur',   role:'UX Designer',      emoji:'👩‍🎓', quote:'Design should feel invisible.' },
+        ].forEach(t => { %>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="qiq-card text-center h-100">
+            <div style="font-size:52px;margin-bottom:14px;"><%= t.emoji %></div>
+            <h3 class="h6 fw-bold mb-1"><%= t.name %></h3>
+            <span class="qiq-tag d-inline-block mb-3"><%= t.role %></span>
+            <p style="color:var(--muted);font-size:14px;line-height:1.6;font-style:italic;">"<%= t.quote %>"</p>
+          </div>
+        </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="text-center" style="padding:80px 5%;border-top:1px solid var(--border);background:linear-gradient(135deg,rgba(108,99,255,.09),transparent);">
+    <h2 class="display-5 fw-bold mb-3">Join our community</h2>
+    <p style="color:var(--muted);font-size:16px;margin-bottom:36px;">Become part of the growing QuizIQ family.</p>
+    <a href="/signup" class="qiq-btn-primary" style="font-size:16px;padding:16px 40px;">Create Free Account</a>
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>
+</body></html>

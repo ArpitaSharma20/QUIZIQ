@@ -1,0 +1,101 @@
+<%- include('partials/head', { title: 'Home' }) %>
+<% const activePage = 'home'; %>
+<%- include('partials/navbar') %>
+
+<main>
+
+  <section class="position-relative overflow-hidden d-flex align-items-center justify-content-center text-center"
+    style="min-height:100vh; padding: 120px 5% 80px;">
+    <div class="grid-bg position-absolute inset-0 w-100 h-100" style="opacity:.4;top:0;left:0;"></div>
+    <div class="orb" style="width:400px;height:400px;top:15%;left:8%;background:radial-gradient(circle,rgba(108,99,255,.13) 0%,transparent 70%);"></div>
+    <div class="orb" style="width:300px;height:300px;bottom:8%;right:4%;background:radial-gradient(circle,rgba(0,212,255,.09) 0%,transparent 70%);"></div>
+
+    <div class="position-relative" style="max-width:800px;z-index:1;">
+      <% if (locals.user) { %>
+        <span class="qiq-tag animate-slide mb-4 d-inline-block" style="background:rgba(0,212,255,.1);border:1px solid var(--cyan);color:var(--cyan);font-size:15px;padding:8px 18px;border-radius:30px;font-family:'Syne',sans-serif;font-weight:700;">👋 Welcome, <%= locals.user.name %></span>
+      <% } else { %>
+        <span class="qiq-tag animate-slide mb-4 d-inline-block">🚀 The Ultimate Quiz Platform</span>
+      <% } %>
+
+      <h1 class="display-2 fw-bold animate-slide mb-4"
+        style="letter-spacing:-2px;line-height:1.05;animation-delay:.1s;">
+        Test Your Knowledge.<br>
+        <span style="background:linear-gradient(90deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+          Prove Your IQ.
+        </span>
+      </h1>
+
+      <p class="animate-slide mb-5" style="font-size:18px;color:var(--muted);line-height:1.7;max-width:560px;margin-inline:auto;animation-delay:.2s;">
+        Challenge yourself across hundreds of categories. Compete, track your progress, and become the ultimate quiz champion.
+      </p>
+
+      <div class="d-flex gap-3 justify-content-center flex-wrap animate-slide" style="animation-delay:.3s;">
+        <a href="/quiz" class="qiq-btn-primary animate-glow" style="font-size:16px;padding:16px 40px;">Start Quizzing →</a>
+        <a href="/about" class="qiq-btn-outline" style="font-size:16px;padding:14px 38px;">Learn More</a>
+      </div>
+
+      <div class="animate-float position-absolute" style="top:-60px;right:-80px;width:110px;height:110px;border-radius:50%;border:2px solid rgba(108,99,255,.27);display:flex;align-items:center;justify-content:center;font-size:38px;">🧩</div>
+      <div class="animate-float position-absolute" style="bottom:-40px;left:-60px;width:84px;height:84px;border-radius:50%;border:2px solid rgba(0,212,255,.27);display:flex;align-items:center;justify-content:center;font-size:30px;animation-delay:1.5s;">🏆</div>
+    </div>
+  </section>
+
+
+  <section style="padding:60px 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <% [
+          { num:'50K+', label:'Active Players' },
+          { num:'1M+',  label:'Questions Answered' },
+          { num:'200+', label:'Quiz Categories' },
+          { num:'99%',  label:'Uptime' },
+        ].forEach(s => { %>
+        <div class="col-6 col-md-3">
+          <div class="stat-num"><%= s.num %></div>
+          <div class="stat-label mt-1"><%= s.label %></div>
+        </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+
+  <section style="padding:100px 5%;">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="qiq-tag mb-3 d-inline-block">Features</span>
+        <h2 class="display-5 fw-bold" style="letter-spacing:-1px;">
+          Everything you need to<br>
+          <span style="color:var(--accent);">master any topic</span>
+        </h2>
+      </div>
+      <div class="row g-4">
+        <% [
+          { icon:'🧠', title:'Adaptive Quizzes',   desc:'Questions tailored to your skill level in real time.' },
+          { icon:'⚡', title:'Lightning Fast',      desc:'Instant results with detailed performance breakdown.' },
+          { icon:'🏆', title:'Leaderboards',        desc:'Compete globally and climb the ranks.' },
+          { icon:'📊', title:'Analytics',           desc:'Track your growth with beautiful progress charts.' },
+          { icon:'🎯', title:'10+ Categories',      desc:'Science, History, Tech, Pop Culture & more.' },
+          { icon:'🔥', title:'Daily Challenges',    desc:'Fresh questions every day to keep you sharp.' },
+        ].forEach(f => { %>
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="qiq-card h-100">
+            <div style="font-size:34px;margin-bottom:14px;"><%= f.icon %></div>
+            <h3 class="h5 fw-bold mb-2"><%= f.title %></h3>
+            <p style="color:var(--muted);line-height:1.6;margin:0;"><%= f.desc %></p>
+          </div>
+        </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="text-center" style="padding:100px 5%;background:linear-gradient(135deg,rgba(108,99,255,.09),rgba(0,212,255,.05));border-top:1px solid var(--border);">
+    <h2 class="display-5 fw-bold mb-3" style="letter-spacing:-1px;">Ready to challenge yourself?</h2>
+    <p style="color:var(--muted);font-size:18px;margin-bottom:40px;">Join 50,000+ players already testing their limits.</p>
+    <a href="/quiz" class="qiq-btn-primary animate-glow" style="font-size:18px;padding:18px 52px;">Get Started Free</a>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+</body></html>

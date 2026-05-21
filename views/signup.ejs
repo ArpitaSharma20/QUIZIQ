@@ -1,0 +1,76 @@
+<%- include('partials/head', { title: 'Sign Up' }) %>
+<% const activePage = 'signup'; %>
+<%- include('partials/navbar') %>
+
+<main class="d-flex align-items-center justify-content-center position-relative overflow-hidden" style="min-height:100vh;padding:100px 5% 60px;">
+  <div class="grid-bg position-absolute w-100 h-100" style="opacity:.3;top:0;left:0;"></div>
+
+  <div class="position-relative" style="width:100%;max-width:460px;z-index:1;">
+    <div class="text-center mb-4">
+      <div style="font-size:52px;margin-bottom:12px;">⚡</div>
+      <h1 class="fw-bold mb-2" style="letter-spacing:-1px;">Create your account</h1>
+      <p style="color:var(--muted);">Join the QuizIQ community</p>
+    </div>
+
+    <div class="qiq-card">
+      <% if (error) { %>
+        <div class="qiq-alert-error mb-4">⚠️ <%= error %></div>
+      <% } %>
+
+      <form action="/signup" method="POST" enctype="multipart/form-data">
+
+
+        <div class="text-center mb-4">
+          <label for="picInput" style="cursor:pointer;">
+            <div id="picPreview" style="width:90px;height:90px;border-radius:50%;background:var(--surface);border:2px dashed var(--accent);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:border-color .2s;">
+              <span style="font-size:28px;" id="picIcon">📷</span>
+            </div>
+          </label>
+          <input id="picInput" type="file" name="profilePic" accept="image/*" style="display:none;" onchange="previewPic(this)" />
+          <p style="color:var(--muted);font-size:13px;" id="picLabel">Upload profile picture</p>
+        </div>
+
+        <div class="mb-3">
+          <label class="d-block mb-2" style="font-size:13px;font-weight:500;color:var(--muted);">Full Name</label>
+          <input class="qiq-input" type="text" name="name" placeholder="John Doe" required />
+        </div>
+        <div class="mb-3">
+          <label class="d-block mb-2" style="font-size:13px;font-weight:500;color:var(--muted);">Email Address</label>
+          <input class="qiq-input" type="email" name="email" placeholder="john@example.com" required />
+        </div>
+        <div class="mb-3">
+          <label class="d-block mb-2" style="font-size:13px;font-weight:500;color:var(--muted);">Password</label>
+          <input class="qiq-input" type="password" name="password" placeholder="Min 6 characters" required />
+        </div>
+        <div class="mb-4">
+          <label class="d-block mb-2" style="font-size:13px;font-weight:500;color:var(--muted);">Confirm Password</label>
+          <input class="qiq-input" type="password" name="confirm" placeholder="Re-enter password" required />
+        </div>
+
+        <button type="submit" class="qiq-btn-primary w-100" style="padding:16px;font-size:16px;">Create Account →</button>
+      </form>
+
+      <p class="text-center mt-4 mb-0" style="color:var(--muted);font-size:14px;">
+        Already have an account?
+        <a href="/login" style="color:var(--accent);font-weight:600;text-decoration:none;">Sign in</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<script>
+function previewPic(input) {
+  if (input.files && input.files[0]) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const preview = document.getElementById('picPreview');
+      preview.innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;" />`;
+      document.getElementById('picLabel').textContent = 'Click to change photo';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+</script>
+
+<%- include('partials/footer') %>
+</body></html>

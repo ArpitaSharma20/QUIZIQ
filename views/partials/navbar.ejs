@@ -1,0 +1,59 @@
+<nav class="navbar navbar-expand-lg fixed-top qiq-navbar">
+  <div class="container-fluid px-4">
+
+
+    <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+      <div class="logo-icon">⚡</div>
+      <span class="brand-text">Quiz<span class="accent">IQ</span></span>
+    </a>
+
+
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item">
+          <a class="nav-link qiq-link <%= typeof activePage !== 'undefined' && activePage === 'home' ? 'active' : '' %>" href="/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link qiq-link <%= typeof activePage !== 'undefined' && activePage === 'about' ? 'active' : '' %>" href="/about">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link qiq-link <%= typeof activePage !== 'undefined' && activePage === 'quiz' ? 'active' : '' %>" href="/quiz">Play Quiz</a>
+        </li>
+        <% if (locals.user) { %>
+        <li class="nav-item">
+          <a class="nav-link qiq-link <%= typeof activePage !== 'undefined' && activePage === 'dashboard' ? 'active' : '' %>" href="/dashboard">My Scores</a>
+        </li>
+        <% } %>
+      </ul>
+
+
+      <div class="d-flex align-items-center gap-2">
+        <% if (locals.user) { %>
+          <span class="nav-username">
+            <span class="user-avatar" style="padding: 0; overflow: hidden;">
+              <% if (locals.user.profilePic) { %>
+                <% if (locals.user.profilePic.startsWith('http://') || locals.user.profilePic.startsWith('https://')) { %>
+                  <img src="<%= locals.user.profilePic %>" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;" />
+                <% } else { %>
+                  <img src="/uploads/<%= locals.user.profilePic %>" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;" />
+                <% } %>
+              <% } else { %>
+                👤
+              <% } %>
+            </span>
+            <%= locals.user.name %>
+          </span>
+          <a href="/logout" class="btn qiq-btn-outline btn-sm">Logout</a>
+        <% } else { %>
+          <a href="/login"  class="btn qiq-btn-outline btn-sm">Login</a>
+          <a href="/signup" class="btn qiq-btn-primary btn-sm">Sign Up</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,142 @@
+<%- include('partials/head', { title: categoryLabel + ' Quiz' }) %>
+<% const activePage = 'quiz'; %>
+<%- include('partials/navbar') %>
+
+<main class="d-flex align-items-center justify-content-center" style="min-height:100vh;padding:100px 5%;">
+  <div style="width:100%;max-width:680px;">
+
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <a href="/quiz" class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);color:var(--muted);border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;">←</a>
+        <div>
+          <span style="color:var(--muted);font-size:13px;">Category: </span>
+          <span style="font-weight:700;color:var(--accent);"><%= categoryLabel %> <%= categoryIcon %></span>
+        </div>
+      </div>
+      <div class="timer-ring" id="timerRing">20</div>
+    </div>
+
+
+    <div class="progress-bar-custom mb-5">
+      <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+    </div>
+
+
+    <div class="qiq-card mb-4 p-4" id="questionCard">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:12px;" id="questionNum"></div>
+      <h2 class="h4 fw-bold" style="line-height:1.4;" id="questionText"></h2>
+    </div>
+
+
+    <div class="row g-3" id="optionsGrid"></div>
+
+  </div>
+</main>
+
+<script>
+const QUESTIONS = <%- questions %>;
+const CATEGORY  = '<%= category %>';
+const TOTAL     = <%= totalQuestions %>;
+
+let current = 0;
+let answers  = [];
+let timer    = null;
+let timeLeft = 20;
+let confirmed = false;
+
+const letters = ['A','B','C','D'];
+
+function renderQuestion() {
+  const q = QUESTIONS[current];
+  confirmed = false;
+  timeLeft = 20;
+  clearInterval(timer);
+
+
+  document.getElementById('progressFill').style.width = ((current / TOTAL) * 100) + '%';
+  document.getElementById('questionNum').textContent   = `Question ${current + 1} of ${TOTAL}`;
+  document.getElementById('questionText').textContent  = q.q;
+
+
+  const ring = document.getElementById('timerRing');
+  ring.textContent = 20;
+  ring.className = 'timer-ring';
+
+  timer = setInterval(() => {
+    timeLeft--;
+    ring.textContent = timeLeft;
+    if (timeLeft <= 5) ring.className = 'timer-ring danger';
+    if (timeLeft <= 0) { clearInterval(timer); handleAnswer(-1); }
+  }, 1000);
+
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const col = document.createElement('div');
+    col.className = 'col-12 col-sm-6';
+    col.innerHTML = `
+      <button class="option-btn" onclick="handleAnswer(${i})">
+        <span class="option-letter">${letters[i]}.</span>${opt}
+      </button>`;
+    grid.appendChild(col);
+  });
+}
+
+function handleAnswer(sel) {
+  if (confirmed) return;
+  confirmed = true;
+  clearInterval(timer);
+
+  answers.push(sel);
+  const q = QUESTIONS[current];
+  const btns = document.querySelectorAll('.option-btn');
+
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.answer)   btn.classList.add('correct');
+    else if (i === sel)   btn.classList.add('wrong');
+  });
+
+  setTimeout(() => {
+    current++;
+    if (current < TOTAL) {
+      renderQuestion();
+    } else {
+      submitAndRedirect();
+    }
+  }, 900);
+}
+
+async function submitAndRedirect() {
+  try {
+    const token = document.cookie.split(';').find(c => c.trim().startsWith('token='));
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) {
+
+      const jwt = token.split('=')[1];
+      headers['Authorization'] = 'Bearer ' + jwt;
+    }
+    const res  = await fetch('/api/quiz/submit', {
+      method: 'POST', headers,
+      body: JSON.stringify({ category: CATEGORY, answers }),
+    });
+    const data = await res.json();
+    const params = new URLSearchParams({
+      category:   CATEGORY,
+      score:      data.score,
+      total:      data.total,
+      percentage: data.percentage,
+    });
+    window.location.href = '/result?' + params.toString();
+  } catch (e) {
+    window.location.href = '/result?error=1';
+  }
+}
+
+renderQuestion();
+</script>
+
+<%- include('partials/footer') %>
+</body></html>

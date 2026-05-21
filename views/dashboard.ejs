@@ -1,0 +1,79 @@
+<%- include('partials/head', { title: 'Dashboard' }) %>
+<% const activePage = 'dashboard'; %>
+<%- include('partials/navbar') %>
+
+<main class="page-top" style="padding-bottom:80px;">
+  <div class="container" style="max-width:860px;">
+
+
+    <div class="d-flex align-items-center gap-3 mb-5">
+      <a href="/quiz" class="btn btn-sm" style="background:var(--surface);border:1px solid var(--border);color:var(--muted);border-radius:10px;font-family:'Syne',sans-serif;font-weight:700;">← Back</a>
+      <div>
+        <span class="qiq-tag d-inline-block mb-2">History</span>
+        <h1 class="fw-bold mb-0" style="letter-spacing:-1px;">
+          Your <span style="color:var(--accent);">Score History</span>
+        </h1>
+      </div>
+    </div>
+
+    <% if (scores.length > 0) { %>
+
+
+    <div class="row g-3 mb-4">
+      <div class="col-4">
+        <div class="qiq-card text-center p-4">
+          <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--accent);"><%= scores.length %></div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">Quizzes Played</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="qiq-card text-center p-4">
+          <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:<%= avg >= 80 ? 'var(--green)' : avg >= 60 ? 'var(--yellow)' : 'var(--red)' %>;"><%= avg %>%</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">Average Score</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="qiq-card text-center p-4">
+          <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--green);"><%= best %>%</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">Best Score</div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="d-flex flex-column gap-3">
+      <% const catIcons = { science:'🔬', history:'📜', tech:'💻' };
+         scores.forEach(s => {
+           const col = s.percentage >= 80 ? 'var(--green)' : s.percentage >= 60 ? 'var(--yellow)' : 'var(--red)';
+           const grade = s.percentage >= 80 ? 'Outstanding 🎉' : s.percentage >= 60 ? 'Great Job 👍' : 'Keep Practicing 💪';
+      %>
+      <div class="score-row">
+        <div class="d-flex align-items-center gap-3">
+          <div class="cat-badge"><%= catIcons[s.category] || '🧠' %></div>
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px;text-transform:capitalize;"><%= s.category %></div>
+          </div>
+        </div>
+        <div class="text-end">
+          <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:<%= col %>;"><%= s.percentage %>%</div>
+          <div style="font-size:13px;color:var(--muted);"><%= s.score %>/<%= s.total %> correct</div>
+          <div style="font-size:12px;color:<%= col %>;"><%= grade %></div>
+        </div>
+      </div>
+      <% }); %>
+    </div>
+
+    <% } else { %>
+    <div class="qiq-card text-center p-5">
+      <div style="font-size:56px;margin-bottom:16px;">🎯</div>
+      <h2 class="fw-bold mb-2">No scores yet!</h2>
+      <p style="color:var(--muted);margin-bottom:24px;">Play your first quiz to see results here.</p>
+      <a href="/quiz" class="qiq-btn-primary">Play Now →</a>
+    </div>
+    <% } %>
+
+  </div>
+</main>
+
+<%- include('partials/footer') %>
+</body></html>

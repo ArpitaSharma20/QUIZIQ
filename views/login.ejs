@@ -1,0 +1,63 @@
+<%- include('partials/head', { title: 'Login' }) %>
+<% const activePage = 'login'; %>
+<%- include('partials/navbar') %>
+
+<main class="d-flex align-items-center justify-content-center position-relative overflow-hidden" style="min-height:100vh;padding:100px 5% 60px;">
+  <div class="grid-bg position-absolute w-100 h-100" style="opacity:.3;top:0;left:0;"></div>
+
+  <div class="position-relative" style="width:100%;max-width:420px;z-index:1;">
+    <div class="text-center mb-4">
+      <div style="font-size:52px;margin-bottom:12px;">🔑</div>
+      <h1 class="fw-bold mb-2" style="letter-spacing:-1px;">Welcome back</h1>
+      <p style="color:var(--muted);">Sign in to continue your journey</p>
+    </div>
+
+    <div class="qiq-card">
+
+
+      <a href="/auth/google" class="d-flex align-items-center justify-content-center gap-2 w-100 mb-4"
+        style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:13px;color:var(--text);text-decoration:none;font-size:15px;font-weight:500;transition:border-color .2s;"
+        onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+        🌐 Continue with Google
+      </a>
+
+
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+        <span style="color:var(--muted);font-size:12px;">OR</span>
+        <div style="flex:1;height:1px;background:var(--border);"></div>
+      </div>
+
+
+      <% const success = typeof query !== 'undefined' && query && query.success; %>
+      <% if (success) { %>
+        <div class="qiq-alert-success mb-3">✅ <%= success %></div>
+      <% } %>
+
+
+      <% if (error) { %>
+        <div class="qiq-alert-error mb-3">⚠️ <%= error %></div>
+      <% } %>
+
+      <form action="/login" method="POST">
+        <div class="mb-3">
+          <label class="d-block mb-2" style="font-size:13px;font-weight:500;color:var(--muted);">Email</label>
+          <input class="qiq-input" type="email" name="email" placeholder="your@email.com" required />
+        </div>
+        <div class="mb-4">
+          <label class="d-block mb-2" style="font-size:13px;font-weight:500;color:var(--muted);">Password</label>
+          <input class="qiq-input" type="password" name="password" placeholder="Your password" required />
+        </div>
+        <button type="submit" class="qiq-btn-primary w-100" style="padding:16px;font-size:16px;">Sign In →</button>
+      </form>
+
+      <p class="text-center mt-4 mb-0" style="color:var(--muted);font-size:14px;">
+        Don't have an account?
+        <a href="/signup" style="color:var(--accent);font-weight:600;text-decoration:none;">Sign up free</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
+</body></html>

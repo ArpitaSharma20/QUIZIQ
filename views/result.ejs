@@ -1,0 +1,79 @@
+<%- include('partials/head', { title: 'Result' }) %>
+<% const activePage = 'quiz'; %>
+<%- include('partials/navbar') %>
+
+<main class="d-flex align-items-center justify-content-center text-center" style="min-height:100vh;padding:100px 5%;">
+  <div style="width:100%;max-width:560px;" id="resultContent">
+    <div class="spin-loader mx-auto mb-4"></div>
+    <p style="color:var(--muted);">Loading result...</p>
+  </div>
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const category   = params.get('category') || 'quiz';
+const score      = parseInt(params.get('score'))      || 0;
+const total      = parseInt(params.get('total'))      || 5;
+const percentage = parseInt(params.get('percentage')) || 0;
+const error      = params.get('error');
+
+const catIcons = { science:'🔬', history:'📜', tech:'💻' };
+
+function getColor(pct) {
+  if (pct >= 80) return 'var(--green)';
+  if (pct >= 60) return 'var(--yellow)';
+  return 'var(--red)';
+}
+function getMessage(pct) {
+  if (pct >= 80) return 'Outstanding! 🎉';
+  if (pct >= 60) return 'Great job! 👍';
+  return 'Keep practicing! 💪';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const el  = document.getElementById('resultContent');
+  const col = getColor(percentage);
+  const msg = getMessage(percentage);
+  const deg = Math.round(percentage * 3.6);
+
+  el.innerHTML = `
+    <div class="score-ring-wrap" style="background:conic-gradient(${col} ${deg}deg, var(--border) 0);">
+      <div class="score-ring-inner">
+        <span class="score-pct" style="color:${col};">${percentage}%</span>
+      </div>
+    </div>
+
+    <h1 class="display-5 fw-bold mb-2" style="letter-spacing:-1px;">${msg}</h1>
+    <p style="color:var(--muted);font-size:18px;margin-bottom:12px;">
+      You scored <strong style="color:var(--text);">${score}/${total}</strong>
+      on <strong style="color:var(--accent);">${category.charAt(0).toUpperCase()+category.slice(1)}</strong>
+    </p>
+
+    <div class="row g-3 my-4 justify-content-center">
+      ${[
+        { label:'Correct',  value: score,         color: 'var(--green)' },
+        { label:'Wrong',    value: total - score,  color: 'var(--red)'   },
+        { label:'Accuracy', value: percentage+'%', color: 'var(--accent)'},
+      ].map(s => `
+        <div class="col-4">
+          <div class="qiq-card p-3">
+            <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:${s.color};">${s.value}</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px;">${s.label}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+
+    <div class="d-flex gap-3 justify-content-center flex-wrap mt-2">
+      <a href="/quiz" class="qiq-btn-primary" style="padding:14px 32px;">Play Again</a>
+      <a href="/quiz/${category}" class="qiq-btn-outline" style="padding:12px 30px;">Retry Same</a>
+      ${<%= locals.user ? 'true' : 'false' %>
+        ? `<a href="/dashboard" style="background:rgba(0,212,255,.1);border:2px solid var(--cyan);color:var(--cyan);padding:12px 28px;border-radius:12px;font-family:'Syne',sans-serif;font-weight:700;text-decoration:none;">📊 My Scores</a>`
+        : `<a href="/signup" style="background:rgba(255,211,42,.1);border:2px solid var(--yellow);color:var(--yellow);padding:12px 28px;border-radius:12px;font-family:'Syne',sans-serif;font-weight:700;text-decoration:none;">Save Score</a>`
+      }
+    </div>
+  `;
+});
+</script>
+
+<%- include('partials/footer') %>
+</body></html>
